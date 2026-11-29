@@ -149,8 +149,12 @@ export default function GitHubDashboard() {
   ];
 
   return (
+
+
+    
     <View style={styles.container}>
       <View style={styles.heading}>
+        
         <View>
           <Text style={styles.eyebrow}>IX CAPITAL / DEVELOPER</Text>
           <Text style={styles.sectionTitle}>{t.title}</Text>
@@ -230,6 +234,7 @@ export default function GitHubDashboard() {
               </Text>
             </View>
           </View>
+
         </Pressable>
       ))}
 

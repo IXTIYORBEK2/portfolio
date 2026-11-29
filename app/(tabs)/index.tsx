@@ -304,6 +304,89 @@ export default function HomeScreen() {
             <Ionicons name="open-outline" size={18} color={GOLD} />
           </Pressable>
         </View>
+                  
+{/* PROFESSIONAL EXPERTISE */}
+
+<View style={styles.section}>
+  <Text style={styles.sectionLabel}>
+    03 — {language === 'en'
+      ? 'PROFESSIONAL EXPERTISE'
+      : 'PROFESSIONELLE EXPERTISE'}
+  </Text>
+
+  <Text style={styles.sectionTitle}>
+    {language === 'en'
+      ? 'Beyond Development'
+      : 'Mehr als Entwicklung'}
+  </Text>
+
+  <Text style={styles.paragraph}>
+    {language === 'en'
+      ? 'My interests extend beyond frontend development into backend engineering, scientific research and financial markets.'
+      : 'Meine Interessen gehen über Frontend-Entwicklung hinaus und umfassen Backend-Engineering, wissenschaftliche Forschung und Finanzmärkte.'}
+  </Text>
+
+  {[
+    {
+      icon: 'server-outline' as const,
+      number: '01',
+      title: 'Node.js Development',
+      description: language === 'en'
+        ? 'Backend systems, Express.js, REST APIs and Telegram Bots.'
+        : 'Backend-Systeme, Express.js, REST-APIs und Telegram-Bots.',
+      route: '/nodejs',
+    },
+    {
+      icon: 'flask-outline' as const,
+      number: '02',
+      title: 'Scientific Research',
+      description: language === 'en'
+        ? 'Scientific publications, research projects and innovation.'
+        : 'Wissenschaftliche Publikationen, Forschungsprojekte und Innovation.',
+      route: '/research',
+    },
+    {
+      icon: 'trending-up-outline' as const,
+      number: '03',
+      title: 'Trading & Financial Markets',
+      description: language === 'en'
+        ? 'XAUUSD, BTC, ETH, market analysis and risk management.'
+        : 'XAUUSD, BTC, ETH, Marktanalyse und Risikomanagement.',
+      route: '/trading',
+    },
+  ].map((item) => (
+    <Pressable
+      key={item.number}
+      style={styles.expertiseCard}
+      onPress={() => router.push(item.route as any)}
+    >
+      <View style={styles.expertiseTop}>
+        <Ionicons name={item.icon} size={28} color={GOLD} />
+        <Text style={styles.expertiseNumber}>
+          {item.number} / 03
+        </Text>
+      </View>
+
+      <Text style={styles.expertiseTitle}>
+        {item.title}
+      </Text>
+
+      <Text style={styles.expertiseDescription}>
+        {item.description}
+      </Text>
+
+      <View style={styles.expertiseLink}>
+        <Text style={styles.expertiseLinkText}>
+          {language === 'en' ? 'EXPLORE MORE' : 'MEHR ERFAHREN'}
+        </Text>
+        <Ionicons name="arrow-forward" size={18} color={GOLD} />
+      </View>
+    </Pressable>
+  ))}
+</View>
+
+
+            
 
         {/* CONTACT */}
 
@@ -349,6 +432,57 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+
+
+expertiseCard: {
+  backgroundColor: '#151A24',
+  borderWidth: 1,
+  borderColor: '#303746',
+  borderRadius: 16,
+  padding: 20,
+  marginTop: 15,
+},
+expertiseTop: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+},
+expertiseNumber: {
+  color: '#737F91',
+  fontSize: 10,
+  letterSpacing: 2,
+},
+expertiseTitle: {
+  color: '#FFFFFF',
+  fontSize: 18,
+  fontWeight: '800',
+  marginTop: 23,
+},
+expertiseDescription: {
+  color: '#A8B0BF',
+  fontSize: 12,
+  lineHeight: 22,
+  marginTop: 10,
+},
+expertiseLink: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  borderTopWidth: 1,
+  borderTopColor: '#303746',
+  marginTop: 19,
+  paddingTop: 15,
+},
+expertiseLinkText: {
+  color: GOLD,
+  fontSize: 10,
+  fontWeight: '800',
+  letterSpacing: 1,
+},
+
+
+
+
   root: {
     flex: 1,
     backgroundColor: BG,
