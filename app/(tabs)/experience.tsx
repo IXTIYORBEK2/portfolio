@@ -18,10 +18,11 @@ export default function ExperienceScreen() {
     {
       role: isEnglish ? 'Network Administrator' : 'Netzwerkadministrator',
       company: 'Alfa Medical College',
-      period: isEnglish ? '1 year' : '1 Jahr',
+      period: isEnglish ? ' year' : '1 Jahr',
       description: isEnglish
         ? 'Worked with computer networks, IT infrastructure and technical support.'
         : 'Arbeit mit Computernetzwerken, IT-Infrastruktur und technischem Support.',
+      number: '01',
     },
     {
       role: isEnglish ? 'DTM Programming Teacher' : 'Programmierlehrer',
@@ -30,11 +31,27 @@ export default function ExperienceScreen() {
       description: isEnglish
         ? 'Taught programming fundamentals and helped students develop technical skills.'
         : 'Vermittlung von Programmiergrundlagen und Entwicklung technischer Fähigkeiten.',
+      number: '02',
     },
+    {
+  role: isEnglish
+    ? 'Freelance Frontend Developer'
+    : 'Freiberuflicher Frontend-Entwickler',
+  company: 'Freelance / Independent',
+  period: isEnglish ? '3 years' : '3 Jahre',
+  description: isEnglish
+    ? 'Worked independently on frontend development projects, building responsive web interfaces using React, Next.js, JavaScript and modern web technologies.'
+    : 'Selbstständige Arbeit an Frontend-Projekten mit responsiven Weboberflächen unter Verwendung von React, Next.js, JavaScript und modernen Webtechnologien.',
+  number: '03',
+},
   ];
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
       <Text style={styles.eyebrow}>
         {isEnglish ? 'MY BACKGROUND' : 'MEIN WERDEGANG'}
       </Text>
@@ -42,8 +59,9 @@ export default function ExperienceScreen() {
       <Text style={styles.heading}>
         {isEnglish ? 'Professional' : 'Berufliche'}
       </Text>
+
       <Text style={styles.goldHeading}>
-        {isEnglish ? 'Experience' : 'Erfahrung'}
+        {isEnglish ? 'Experience.' : 'Erfahrung.'}
       </Text>
 
       <Text style={styles.subtitle}>
@@ -52,12 +70,22 @@ export default function ExperienceScreen() {
           : 'Mein beruflicher Werdegang in IT, Netzwerken und Bildung.'}
       </Text>
 
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionLabel}>
+          {isEnglish ? '01 / EXPERIENCE' : '01 / ERFAHRUNG'}
+        </Text>
+        <View style={styles.sectionLine} />
+      </View>
+
       <View style={styles.timeline}>
-        {experiences.map((item, index) => (
-          <View key={index} style={styles.card}>
+        {experiences.map((item) => (
+          <View key={item.number} style={styles.card}>
             <View style={styles.cardTop}>
-              <View style={styles.dot} />
-              <Text style={styles.period}>{item.period}</Text>
+              <Text style={styles.number}>{item.number}</Text>
+              <View style={styles.periodBadge}>
+                <View style={styles.dot} />
+                <Text style={styles.period}>{item.period}</Text>
+              </View>
             </View>
 
             <Text style={styles.role}>{item.role}</Text>
@@ -67,22 +95,38 @@ export default function ExperienceScreen() {
         ))}
       </View>
 
-      <View style={styles.educationCard}>
-        <Text style={styles.eyebrow}>
-          {isEnglish ? 'EDUCATION' : 'AUSBILDUNG'}
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionLabel}>
+          {isEnglish ? '02 / EDUCATION' : '02 / AUSBILDUNG'}
         </Text>
+        <View style={styles.sectionLine} />
+      </View>
+
+      <View style={styles.educationCard}>
+        <Text style={styles.number}>01</Text>
+
         <Text style={styles.role}>
           {isEnglish
             ? 'Bachelor of Computer Engineering'
             : 'Bachelor in Computer Engineering'}
         </Text>
+
         <Text style={styles.company}>
           Andijan State University
         </Text>
+
         <Text style={styles.description}>
           {isEnglish
             ? 'IT Service · 4 years'
             : 'IT-Service · 4 Jahre'}
+        </Text>
+      </View>
+
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>
+          {isEnglish
+            ? 'CONTINUOUSLY LEARNING. ALWAYS BUILDING.'
+            : 'STÄNDIGES LERNEN. IMMER WEITERENTWICKELN.'}
         </Text>
       </View>
     </ScrollView>
@@ -92,87 +136,140 @@ export default function ExperienceScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#080808',
   },
   content: {
-    padding: 24,
-    paddingTop: 55,
-    paddingBottom: 50,
+    paddingHorizontal: 24,
+    paddingTop: 65,
+    paddingBottom: 65,
+    width: '100%',
+    maxWidth: 1000,
+    alignSelf: 'center',
   },
   eyebrow: {
-    color: GOLD,
-    fontSize: 11,
-    fontWeight: '800',
+    color: '#999999',
+    fontSize: 10,
+    fontWeight: '700',
     letterSpacing: 3,
-    marginBottom: 15,
+    marginBottom: 20,
   },
   heading: {
     color: '#FFFFFF',
-    fontSize: 34,
+    fontSize: 43,
     fontWeight: '800',
+    letterSpacing: -2,
   },
   goldHeading: {
     color: GOLD,
-    fontSize: 34,
+    fontSize: 43,
     fontWeight: '800',
+    letterSpacing: -2,
   },
   subtitle: {
-    color: '#9CA3AF',
+    color: '#929292',
     fontSize: 14,
-    lineHeight: 23,
-    marginTop: 16,
-    marginBottom: 30,
+    lineHeight: 24,
+    marginTop: 19,
+    marginBottom: 48,
+    maxWidth: 450,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 15,
+    marginBottom: 20,
+    marginTop: 10,
+  },
+  sectionLabel: {
+    color: '#AAAAAA',
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 2,
+  },
+  sectionLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: '#292929',
   },
   timeline: {
-    gap: 18,
+    gap: 14,
+    marginBottom: 45,
   },
   card: {
-    backgroundColor: '#141B27',
+    backgroundColor: '#101010',
     borderWidth: 1,
-    borderColor: '#283244',
-    borderRadius: 18,
-    padding: 20,
+    borderColor: '#292929',
+    borderRadius: 12,
+    padding: 24,
   },
   cardTop: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 27,
+  },
+  number: {
+    color: '#666666',
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 2,
     marginBottom: 18,
   },
+  periodBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderWidth: 1,
+    borderColor: '#333333',
+    borderRadius: 20,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+  },
   dot: {
-    width: 9,
-    height: 9,
+    width: 6,
+    height: 6,
     borderRadius: 5,
     backgroundColor: GOLD,
-    marginRight: 10,
   },
   period: {
-    color: GOLD,
-    fontSize: 12,
-    fontWeight: '700',
+    color: '#BBBBBB',
+    fontSize: 10,
+    fontWeight: '600',
   },
   role: {
     color: '#FFFFFF',
-    fontSize: 18,
+    fontSize: 21,
     fontWeight: '800',
-    marginBottom: 7,
+    letterSpacing: -0.5,
+    marginBottom: 9,
   },
   company: {
     color: GOLD,
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '600',
-    marginBottom: 12,
+    marginBottom: 13,
   },
   description: {
-    color: '#A6ADBA',
+    color: '#929292',
     fontSize: 13,
     lineHeight: 22,
   },
   educationCard: {
-    backgroundColor: '#141B27',
+    backgroundColor: '#101010',
     borderWidth: 1,
-    borderColor: '#D6A84F55',
-    borderRadius: 18,
-    padding: 20,
-    marginTop: 22,
+    borderColor: '#292929',
+    borderRadius: 12,
+    padding: 24,
+  },
+  footer: {
+    alignItems: 'center',
+    marginTop: 55,
+  },
+  footerText: {
+    color: '#666666',
+    fontSize: 9,
+    fontWeight: '700',
+    letterSpacing: 1.5,
+    textAlign: 'center',
   },
 });

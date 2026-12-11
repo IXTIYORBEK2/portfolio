@@ -82,7 +82,31 @@ export default function ResumeScreen() {
           ))}
         </View>
       </View>
+<View style={styles.section}>
+  <Text style={styles.sectionTitle}>
+    {isEnglish ? 'Professional Experience' : 'Berufserfahrung'}
+  </Text>
 
+  <View style={styles.experienceItem}>
+    <Text style={styles.itemTitle}>Freelance Frontend Developer</Text>
+    <Text style={styles.experiencePeriod}>3 years</Text>
+    <Text style={styles.itemDescription}>
+      {isEnglish
+        ? 'Independent frontend development using React, Next.js and modern web technologies.'
+        : 'Selbstständige Frontend-Entwicklung mit React, Next.js und modernen Webtechnologien.'}
+    </Text>
+  </View>
+
+  <View style={styles.experienceItem}>
+    <Text style={styles.itemTitle}>Network Administrator</Text>
+    <Text style={styles.experiencePeriod}>Alfa Medical College · year</Text>
+  </View>
+
+  <View style={styles.experienceItem}>
+    <Text style={styles.itemTitle}>DTM Programming Teacher</Text>
+    <Text style={styles.experiencePeriod}>Agrotechnologies Technical College · 1 year</Text>
+  </View>
+</View>
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>
           {isEnglish ? 'Education' : 'Ausbildung'}
@@ -142,81 +166,88 @@ export default function ResumeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F17',
+    backgroundColor: '#080808',
   },
   content: {
-    padding: 24,
-    paddingTop: 55,
-    paddingBottom: 50,
+    paddingHorizontal: 24,
+    paddingTop: 60,
+    paddingBottom: 65,
+    width: '100%',
+    maxWidth: 1000,
+    alignSelf: 'center',
   },
   eyebrow: {
-    color: GOLD,
-    fontSize: 11,
-    fontWeight: '800',
+    color: '#999999',
+    fontSize: 10,
+    fontWeight: '700',
     letterSpacing: 3,
-    marginBottom: 15,
+    marginBottom: 20,
   },
   heading: {
     color: '#FFFFFF',
-    fontSize: 34,
+    fontSize: 43,
     fontWeight: '800',
+    letterSpacing: -2,
   },
   goldHeading: {
     color: GOLD,
-    fontSize: 34,
+    fontSize: 43,
     fontWeight: '800',
-    marginBottom: 28,
+    letterSpacing: -2,
+    marginBottom: 32,
   },
   profileCard: {
-    backgroundColor: '#141B27',
-    borderColor: '#30384A',
+    backgroundColor: '#101010',
+    borderColor: '#292929',
     borderWidth: 1,
-    borderRadius: 20,
-    padding: 22,
-    alignItems: 'center',
+    borderRadius: 12,
+    padding: 27,
+    alignItems: 'flex-start',
   },
   avatar: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
-    backgroundColor: '#D6A84F22',
+    width: 65,
+    height: 65,
+    borderRadius: 33,
+    backgroundColor: '#1B1B1B',
     borderWidth: 1,
-    borderColor: GOLD,
+    borderColor: '#444444',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 18,
+    marginBottom: 20,
   },
   avatarText: {
-    color: GOLD,
-    fontSize: 25,
+    color: '#FFFFFF',
+    fontSize: 22,
     fontWeight: '900',
   },
   name: {
     color: '#FFFFFF',
-    fontSize: 23,
+    fontSize: 26,
     fontWeight: '800',
+    letterSpacing: -0.7,
   },
   position: {
     color: GOLD,
-    fontSize: 14,
-    marginTop: 7,
+    fontSize: 13,
+    marginTop: 8,
     fontWeight: '700',
   },
   bio: {
-    color: '#A6ADBA',
+    color: '#999999',
     fontSize: 13,
-    lineHeight: 22,
-    textAlign: 'center',
-    marginTop: 18,
+    lineHeight: 23,
+    marginTop: 17,
+    textAlign: 'left',
   },
   section: {
-    marginTop: 28,
+    marginTop: 38,
   },
   sectionTitle: {
-    color: GOLD,
-    fontSize: 17,
+    color: '#FFFFFF',
+    fontSize: 19,
     fontWeight: '800',
-    marginBottom: 15,
+    letterSpacing: -0.4,
+    marginBottom: 19,
   },
   skills: {
     flexDirection: 'row',
@@ -224,48 +255,64 @@ const styles = StyleSheet.create({
     gap: 9,
   },
   skill: {
-    backgroundColor: '#141B27',
+    backgroundColor: '#151515',
     borderWidth: 1,
-    borderColor: '#30384A',
+    borderColor: '#303030',
     paddingHorizontal: 13,
     paddingVertical: 9,
-    borderRadius: 9,
+    borderRadius: 6,
   },
   skillText: {
-    color: '#E5E7EB',
-    fontSize: 12,
+    color: '#CCCCCC',
+    fontSize: 11,
     fontWeight: '600',
+  },
+  experienceItem: {
+    backgroundColor: '#101010',
+    borderWidth: 1,
+    borderColor: '#292929',
+    borderRadius: 10,
+    padding: 20,
+    marginBottom: 12,
+  },
+  experiencePeriod: {
+    color: GOLD,
+    fontSize: 11,
+    fontWeight: '600',
+    marginBottom: 10,
   },
   itemTitle: {
     color: '#FFFFFF',
     fontSize: 15,
     fontWeight: '700',
-    marginBottom: 7,
+    marginBottom: 8,
   },
   itemDescription: {
-    color: '#A6ADBA',
+    color: '#999999',
     fontSize: 13,
     lineHeight: 23,
   },
   button: {
-    backgroundColor: GOLD,
-    borderRadius: 12,
-    padding: 16,
-    marginTop: 30,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 7,
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+    marginTop: 35,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
   },
   buttonText: {
-    color: '#0B0F17',
-    fontSize: 14,
+    color: '#080808',
+    fontSize: 12,
     fontWeight: '900',
+    letterSpacing: 0.7,
   },
   note: {
-    color: '#777F8E',
+    color: '#666666',
     fontSize: 11,
-    lineHeight: 18,
+    lineHeight: 19,
     textAlign: 'center',
     marginTop: 16,
   },

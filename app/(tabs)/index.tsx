@@ -1,4 +1,4 @@
-
+import LiquidMercury from '../../components/LiquidMercury';
 import React, { useEffect, useRef } from 'react';
 import {
   Animated,
@@ -8,6 +8,7 @@ import {
   View,
   Pressable,
   StatusBar,
+  useWindowDimensions,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -16,55 +17,80 @@ import { router } from 'expo-router';
 import GitHubDashboard from '../../components/GitHubDashboard';
 import { useLanguage } from '../../contexts/LanguageContext';
 
-const GOLD = '#D9B36C';
-const BG = '#090B10';
+const BG = '#050505';
+const WHITE = '#F5F5F5';
+const MUTED = '#929292';
 
 const content = {
   EN: {
     available: 'AVAILABLE FOR OPPORTUNITIES',
-    greeting: "HELLO, I'M",
-    role: 'Frontend Developer',
+    greeting: 'INDEPENDENT DEVELOPER',
+    line1: 'Technology.',
+    line2: 'Beyond limits.',
     description:
-      'I build modern digital experiences through clean code, thoughtful design and innovative technology.',
-    projects: 'Explore My Work',
-    aboutLabel: '01 — INTRODUCTION',
-    aboutTitle: 'About Me',
+      'Ixtiyor Tolipov — Frontend Developer creating digital experiences with React, Next.js and emerging technologies.',
+    explore: 'EXPLORE MY WORK',
+    aboutLabel: '01 / ABOUT',
+    aboutTitle: 'Ideas into reality.',
     about:
-      "I'm Ixtiyor Tolipov, a developer passionate about building elegant, functional and user-focused digital products. I believe great technology begins with great ideas.",
-    skillsLabel: '02 — EXPERTISE',
-    skillsTitle: 'My Tech Stack',
-    projectsLabel: '03 — SELECTED WORK',
-    projectsTitle: 'Featured Projects',
-    projectButton: 'View All Projects',
-    contactLabel: '04 — LET’S CONNECT',
-    contactTitle: 'Have a project in mind?',
+      'I build elegant, functional and user-focused digital products. My interests extend into AI, backend engineering, scientific research and financial technology.',
+    skillsLabel: '02 / EXPERTISE',
+    skillsTitle: 'Tools of creation.',
+    projectsLabel: '03 / SELECTED WORK',
+    projectsTitle: 'Selected projects.',
+    projectName: 'Language Learning Platform',
+    projectDescription:
+      'A multilingual learning platform designed for structured language education.',
+    projectButton: 'DISCOVER PROJECTS',
+    expertiseLabel: '04 / BEYOND DEVELOPMENT',
+    expertiseTitle: 'Explore other worlds.',
+    contactLabel: '05 / CONTACT',
+    contactTitle: 'Have an idea?',
     contactDescription:
-      "Let's turn your idea into something extraordinary.",
-    contactButton: 'Get In Touch',
+      "Let's build something meaningful together.",
+    contactButton: 'GET IN TOUCH',
     footer: 'DESIGNED & DEVELOPED BY IXTiyor',
+    name: 'NAME',
+    specialty: 'SPECIALITY',
+    focus: 'FOCUS',
+    location: 'LOCATION',
+    web: 'Web & Mobile',
+    uzbekistan: 'Uzbekistan',
   },
   DE: {
     available: 'OFFEN FÜR NEUE MÖGLICHKEITEN',
-    greeting: 'HALLO, ICH BIN',
-    role: 'Frontend-Entwickler',
+    greeting: 'UNABHÄNGIGER ENTWICKLER',
+    line1: 'Technologie.',
+    line2: 'Ohne Grenzen.',
     description:
-      'Ich entwickle moderne digitale Erlebnisse mit sauberem Code, durchdachtem Design und innovativer Technologie.',
-    projects: 'Meine Projekte',
-    aboutLabel: '01 — VORSTELLUNG',
-    aboutTitle: 'Über mich',
+      'Ixtiyor Tolipov — Frontend-Entwickler für digitale Erlebnisse mit React, Next.js und innovativen Technologien.',
+    explore: 'MEINE PROJEKTE',
+    aboutLabel: '01 / ÜBER MICH',
+    aboutTitle: 'Ideen werden Realität.',
     about:
-      'Ich bin Ixtiyor Tolipov. Meine Leidenschaft ist die Entwicklung eleganter, funktionaler und benutzerfreundlicher digitaler Produkte. Gute Technologie beginnt mit guten Ideen.',
-    skillsLabel: '02 — KOMPETENZEN',
-    skillsTitle: 'Meine Technologien',
-    projectsLabel: '03 — AUSGEWÄHLTE ARBEITEN',
-    projectsTitle: 'Meine Projekte',
-    projectButton: 'Alle Projekte ansehen',
-    contactLabel: '04 — KONTAKT',
-    contactTitle: 'Haben Sie ein Projekt?',
+      'Ich entwickle elegante, funktionale und benutzerorientierte digitale Produkte. Meine Interessen umfassen KI, Backend-Entwicklung, Forschung und Finanztechnologie.',
+    skillsLabel: '02 / KOMPETENZEN',
+    skillsTitle: 'Werkzeuge der Entwicklung.',
+    projectsLabel: '03 / AUSGEWÄHLTE ARBEITEN',
+    projectsTitle: 'Projekte.',
+    projectName: 'Sprachlernplattform',
+    projectDescription:
+      'Eine mehrsprachige Plattform für strukturiertes Sprachenlernen.',
+    projectButton: 'PROJEKTE ENTDECKEN',
+    expertiseLabel: '04 / WEITERE BEREICHE',
+    expertiseTitle: 'Neue Welten entdecken.',
+    contactLabel: '05 / KONTAKT',
+    contactTitle: 'Haben Sie eine Idee?',
     contactDescription:
-      'Lassen Sie uns Ihre Idee gemeinsam verwirklichen.',
-    contactButton: 'Kontakt aufnehmen',
+      'Lassen Sie uns gemeinsam etwas Bedeutendes schaffen.',
+    contactButton: 'KONTAKT AUFNEHMEN',
     footer: 'DESIGNED & DEVELOPED BY IXTiyor',
+    name: 'NAME',
+    specialty: 'FACHGEBIET',
+    focus: 'FOKUS',
+    location: 'STANDORT',
+    web: 'Web & Mobile',
+    uzbekistan: 'Usbekistan',
   },
 };
 
@@ -81,27 +107,102 @@ const skills = [
 
 export default function HomeScreen() {
   const { language, setLanguage } = useLanguage();
+  const { width } = useWindowDimensions();
+
+  const isWide = width > 760;
+  const isSmall = width < 380;
 
   const activeLanguage = language === 'en' ? 'EN' : 'DE';
   const t = content[activeLanguage];
 
   const fade = useRef(new Animated.Value(0)).current;
-  const translate = useRef(new Animated.Value(35)).current;
+  const rise = useRef(new Animated.Value(35)).current;
+  const rotation = useRef(new Animated.Value(0)).current;
+  const float = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    Animated.parallel([
+    const intro = Animated.parallel([
       Animated.timing(fade, {
         toValue: 1,
         duration: 1100,
-        useNativeDriver: true,
+        useNativeDriver: false,
       }),
-      Animated.timing(translate, {
+      Animated.timing(rise, {
         toValue: 0,
-        duration: 900,
+        duration: 1000,
         useNativeDriver: true,
       }),
-    ]).start();
-  }, [fade, translate]);
+    ]);
+
+    const spin = Animated.loop(
+      Animated.timing(rotation, {
+        toValue: 1,
+        duration: 18000,
+        useNativeDriver: true,
+      })
+    );
+
+    const floating = Animated.loop(
+      Animated.sequence([
+        Animated.timing(float, {
+          toValue: -12,
+          duration: 2500,
+          useNativeDriver: true,
+        }),
+        Animated.timing(float, {
+          toValue: 12,
+          duration: 2500,
+          useNativeDriver: true,
+        }),
+      ])
+    );
+
+    intro.start();
+    spin.start();
+    floating.start();
+
+    return () => {
+      spin.stop();
+      floating.stop();
+    };
+  }, [fade, rise, rotation, float]);
+
+  const spinValue = rotation.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0deg', '360deg'],
+  });
+
+  const reverseSpin = rotation.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['360deg', '0deg'],
+  });
+
+  const expertise = [
+    {
+      icon: 'server-outline' as const,
+      number: '01',
+      title: 'Node.js Development',
+      description:
+        'Backend systems, Express.js, REST APIs and Telegram Bots.',
+      route: '/nodejs',
+    },
+    {
+      icon: 'flask-outline' as const,
+      number: '02',
+      title: 'Scientific Research',
+      description:
+        'Scientific publications, research projects and innovation.',
+      route: '/research',
+    },
+    {
+      icon: 'trending-up-outline' as const,
+      number: '03',
+      title: 'Trading & Financial Markets',
+      description:
+        'XAUUSD, BTC, ETH, market analysis and risk management.',
+      route: '/trading',
+    },
+  ];
 
   return (
     <View style={styles.root}>
@@ -112,12 +213,28 @@ export default function HomeScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        {/* NAVBAR */}
+        {/* NAVIGATION */}
 
-        <View style={styles.navbar}>
-          <Text style={styles.logo}>
-            IX<Text style={styles.logoDot}>.</Text>
-          </Text>
+        <View style={[styles.navbar, isWide && styles.navbarWide]}>
+          <Pressable onPress={() => router.replace('/')}>
+            <Text style={styles.logo}>
+              NEURORAI<Text style={styles.logoDot}>.</Text>
+            </Text>
+          </Pressable>
+
+          <View style={styles.navLinks}>
+            <Pressable onPress={() => router.push('/projects')}>
+              <Text style={styles.navLink}>WORK</Text>
+            </Pressable>
+
+            <Pressable onPress={() => router.push('/experience')}>
+              <Text style={styles.navLink}>EXPERIENCE</Text>
+            </Pressable>
+
+            <Pressable onPress={() => router.push('/explore')}>
+              <Text style={styles.navLink}>CONTACT</Text>
+            </Pressable>
+          </View>
 
           <Pressable
             style={styles.languageButton}
@@ -125,53 +242,53 @@ export default function HomeScreen() {
               setLanguage(language === 'en' ? 'de' : 'en')
             }
           >
-            <Ionicons name="globe-outline" size={16} color={GOLD} />
+            <Ionicons name="globe-outline" size={15} color={WHITE} />
             <Text style={styles.languageText}>
-              {language.toUpperCase()} / {language === 'en' ? 'DE' : 'EN'}
+              {language.toUpperCase()}
             </Text>
-            <Ionicons name="chevron-down" size={13} color="#A4A8B3" />
           </Pressable>
         </View>
 
         {/* HERO */}
 
         <Animated.View
-          style={{
-            opacity: fade,
-            transform: [{ translateY: translate }],
-          }}
-        >
-          <LinearGradient
-            colors={['#202637', '#111620', '#090B10']}
-            style={styles.hero}
-          >
-            <View style={styles.heroTop}>
-              <View style={styles.availability}>
-                <View style={styles.dot} />
-                <Text style={styles.availabilityText}>
-                  {t.available}
-                </Text>
-              </View>
-              <Text style={styles.heroNumber}>01 / 04</Text>
-            </View>
-
-            <View style={styles.avatar}>
-              <LinearGradient
-                colors={['#E5C58A', '#98713B']}
-                style={styles.avatarGradient}
-              >
-                <Text style={styles.avatarText}>IX</Text>
-              </LinearGradient>
+          style={[
+            styles.hero,
+            isWide && styles.heroWide,
+            {
+              opacity: fade,
+              transform: [{ translateY: rise }],
+            },
+          ]} />
+          <View style={[styles.heroText, isWide && styles.heroTextWide]}>
+            <View style={styles.availability}>
+              <View style={styles.statusDot} />
+              <Text style={styles.availabilityText}>
+                {t.available}
+              </Text>
             </View>
 
             <Text style={styles.eyebrow}>{t.greeting}</Text>
 
-            <Text style={styles.name}>
-              Ixtiyor{' '}
-              <Text style={styles.nameGold}>Tolipov.</Text>
+            <Text
+              style={[
+                styles.heroTitle,
+                isSmall && styles.heroTitleSmall,
+                isWide && styles.heroTitleWide,
+              ]}
+            >
+              {t.line1}
             </Text>
 
-            <Text style={styles.role}>{t.role}</Text>
+            <Text
+              style={[
+                styles.heroTitleItalic,
+                isSmall && styles.heroTitleSmall,
+                isWide && styles.heroTitleWide,
+              ]}
+            >
+              {t.line2}
+            </Text>
 
             <Text style={styles.heroDescription}>
               {t.description}
@@ -181,27 +298,21 @@ export default function HomeScreen() {
               style={styles.mainButton}
               onPress={() => router.push('/projects')}
             >
-              <Text style={styles.mainButtonText}>
-                {t.projects}
-              </Text>
-              <Ionicons
-                name="arrow-up-right-box"
-                size={20}
-                color="#101010"
-              />
+              <Text style={styles.mainButtonText}>{t.explore}</Text>
+             
             </Pressable>
 
-            <View style={styles.heroBottom}>
-              <Text style={styles.heroBottomText}>
-                BASED IN UZBEKISTAN
-              </Text>
-              <Text style={styles.heroBottomText}>
-                OPEN TO THE WORLD ↗
-              </Text>
-            </View>
-          </LinearGradient>
-        </Animated.View>
+            <Text style={styles.heroMeta}>
+              REACT · NEXT.JS · AI · TECHNOLOGY
+            </Text>
+          </View>
 
+          {/* LIQUID CHROME OBJECT */}
+
+{/* LIQUID CHROME OBJECT */}
+<View style={styles.orbStage}>
+  <LiquidMercury />
+</View>
         {/* ABOUT */}
 
         <View style={styles.section}>
@@ -211,20 +322,17 @@ export default function HomeScreen() {
 
           <View style={styles.divider} />
 
-          <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>NAME</Text>
-            <Text style={styles.infoValue}>Ixtiyor Tolipov</Text>
-          </View>
-
-          <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>SPECIALITY</Text>
-            <Text style={styles.infoValue}>Frontend Development</Text>
-          </View>
-
-          <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>FOCUS</Text>
-            <Text style={styles.infoValue}>Web & Mobile</Text>
-          </View>
+          {[
+            [t.name, 'Ixtiyor Tolipov'],
+            [t.specialty, 'Frontend Development'],
+            [t.focus, t.web],
+            [t.location, t.uzbekistan],
+          ].map(([label, value]) => (
+            <View style={styles.infoRow} key={label}>
+              <Text style={styles.infoLabel}>{label}</Text>
+              <Text style={styles.infoValue}>{value}</Text>
+            </View>
+          ))}
         </View>
 
         {/* SKILLS */}
@@ -239,22 +347,20 @@ export default function HomeScreen() {
                 <Text style={styles.skillNumber}>
                   0{index + 1}
                 </Text>
-
                 <Ionicons
                   name={skill.icon}
-                  size={26}
-                  color={GOLD}
+                  size={25}
+                  color="#D4D4D4"
                 />
-
                 <Text style={styles.skillName}>{skill.name}</Text>
               </View>
             ))}
           </View>
         </View>
 
-        {/* GITHUB DASHBOARD */}
+        {/* GITHUB */}
 
-        <View style={{ paddingHorizontal: 23 }}>
+        <View style={styles.githubSection}>
           <GitHubDashboard />
         </View>
 
@@ -264,139 +370,83 @@ export default function HomeScreen() {
           <Text style={styles.sectionLabel}>{t.projectsLabel}</Text>
           <Text style={styles.sectionTitle}>{t.projectsTitle}</Text>
 
-          <LinearGradient
-            colors={['#252C3B', '#151A25']}
-            style={styles.projectCard}
-          >
-            <Ionicons name="layers-outline" size={34} color={GOLD} />
+          <View style={styles.projectCard}>
+            <View style={styles.projectIcon}>
+              <Ionicons
+                name="layers-outline"
+                size={29}
+                color="#FFFFFF"
+              />
+            </View>
 
-            <Text style={styles.projectName}>
-              Language Learning Platform
-            </Text>
+            <Text style={styles.projectName}>{t.projectName}</Text>
 
             <Text style={styles.projectTech}>
               NEXT.JS · REACT · WEB
             </Text>
 
             <Text style={styles.projectDescription}>
-              A multilingual learning platform designed
-              for structured language education.
+              {t.projectDescription}
             </Text>
 
             <Pressable
-              onPress={() => router.push('/projects')}
               style={styles.projectLink}
+              onPress={() => router.push('/projects')}
             >
               <Text style={styles.projectLinkText}>
                 {t.projectButton}
               </Text>
-              <Ionicons name="arrow-forward" size={18} color={GOLD} />
+             
             </Pressable>
-          </LinearGradient>
-
-          <Pressable
-            style={styles.secondaryButton}
-            onPress={() => router.push('/projects')}
-          >
-            <Text style={styles.secondaryButtonText}>
-              {t.projectButton}
-            </Text>
-            <Ionicons name="open-outline" size={18} color={GOLD} />
-          </Pressable>
+          </View>
         </View>
-                  
-{/* PROFESSIONAL EXPERTISE */}
 
-<View style={styles.section}>
-  <Text style={styles.sectionLabel}>
-    03 — {language === 'en'
-      ? 'PROFESSIONAL EXPERTISE'
-      : 'PROFESSIONELLE EXPERTISE'}
-  </Text>
+        {/* PROFESSIONAL EXPERTISE */}
 
-  <Text style={styles.sectionTitle}>
-    {language === 'en'
-      ? 'Beyond Development'
-      : 'Mehr als Entwicklung'}
-  </Text>
+        <View style={styles.section}>
+          <Text style={styles.sectionLabel}>{t.expertiseLabel}</Text>
+          <Text style={styles.sectionTitle}>{t.expertiseTitle}</Text>
 
-  <Text style={styles.paragraph}>
-    {language === 'en'
-      ? 'My interests extend beyond frontend development into backend engineering, scientific research and financial markets.'
-      : 'Meine Interessen gehen über Frontend-Entwicklung hinaus und umfassen Backend-Engineering, wissenschaftliche Forschung und Finanzmärkte.'}
-  </Text>
+          {expertise.map((item) => (
+            <Pressable
+              key={item.number}
+              style={styles.expertiseCard}
+              onPress={() => router.push(item.route as any)}
+            >
+              <View style={styles.expertiseTop}>
+                <Ionicons
+                  name={item.icon}
+                  size={25}
+                  color="#DADADA"
+                />
+                <Text style={styles.expertiseNumber}>
+                  {item.number} / 03
+                </Text>
+              </View>
 
-  {[
-    {
-      icon: 'server-outline' as const,
-      number: '01',
-      title: 'Node.js Development',
-      description: language === 'en'
-        ? 'Backend systems, Express.js, REST APIs and Telegram Bots.'
-        : 'Backend-Systeme, Express.js, REST-APIs und Telegram-Bots.',
-      route: '/nodejs',
-    },
-    {
-      icon: 'flask-outline' as const,
-      number: '02',
-      title: 'Scientific Research',
-      description: language === 'en'
-        ? 'Scientific publications, research projects and innovation.'
-        : 'Wissenschaftliche Publikationen, Forschungsprojekte und Innovation.',
-      route: '/research',
-    },
-    {
-      icon: 'trending-up-outline' as const,
-      number: '03',
-      title: 'Trading & Financial Markets',
-      description: language === 'en'
-        ? 'XAUUSD, BTC, ETH, market analysis and risk management.'
-        : 'XAUUSD, BTC, ETH, Marktanalyse und Risikomanagement.',
-      route: '/trading',
-    },
-  ].map((item) => (
-    <Pressable
-      key={item.number}
-      style={styles.expertiseCard}
-      onPress={() => router.push(item.route as any)}
-    >
-      <View style={styles.expertiseTop}>
-        <Ionicons name={item.icon} size={28} color={GOLD} />
-        <Text style={styles.expertiseNumber}>
-          {item.number} / 03
-        </Text>
-      </View>
+              <Text style={styles.expertiseTitle}>
+                {item.title}
+              </Text>
 
-      <Text style={styles.expertiseTitle}>
-        {item.title}
-      </Text>
+              <Text style={styles.expertiseDescription}>
+                {item.description}
+              </Text>
 
-      <Text style={styles.expertiseDescription}>
-        {item.description}
-      </Text>
-
-      <View style={styles.expertiseLink}>
-        <Text style={styles.expertiseLinkText}>
-          {language === 'en' ? 'EXPLORE MORE' : 'MEHR ERFAHREN'}
-        </Text>
-        <Ionicons name="arrow-forward" size={18} color={GOLD} />
-      </View>
-    </Pressable>
-  ))}
-</View>
-
-
-            
+              <View style={styles.expertiseLink}>
+                <Text style={styles.expertiseLinkText}>
+                  EXPLORE MORE
+                </Text>
+               
+              </View>
+            </Pressable>
+          ))}
+        </View>
 
         {/* CONTACT */}
 
-        <LinearGradient
-          colors={['#D9B36C', '#A77B3E']}
-          style={styles.contactCard}
-        >
-          <Text style={styles.contactLabel}>{t.contactLabel}</Text>
+        <View style={styles.contactCard}>
+          <Text style={styles.sectionLabel}>{t.contactLabel}</Text>
           <Text style={styles.contactTitle}>{t.contactTitle}</Text>
-
           <Text style={styles.contactDescription}>
             {t.contactDescription}
           </Text>
@@ -408,20 +458,15 @@ export default function HomeScreen() {
             <Text style={styles.contactButtonText}>
               {t.contactButton}
             </Text>
-            <Ionicons
-              name="open-outline"
-              size={19}
-              color="#111111"
-            />
+           
           </Pressable>
-        </LinearGradient>
+        </View>
 
         {/* FOOTER */}
 
         <View style={styles.footer}>
-          <Text style={styles.footerLogo}>IX.</Text>
+          <Text style={styles.footerLogo}>NEURORAI.</Text>
           <Text style={styles.footerText}>{t.footer}</Text>
-
           <Text style={styles.copyright}>
             © 2026 Ixtiyor Tolipov. All rights reserved.
           </Text>
@@ -432,395 +477,587 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-
-
-expertiseCard: {
-  backgroundColor: '#151A24',
-  borderWidth: 1,
-  borderColor: '#303746',
-  borderRadius: 16,
-  padding: 20,
-  marginTop: 15,
-},
-expertiseTop: {
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-},
-expertiseNumber: {
-  color: '#737F91',
-  fontSize: 10,
-  letterSpacing: 2,
-},
-expertiseTitle: {
-  color: '#FFFFFF',
-  fontSize: 18,
-  fontWeight: '800',
-  marginTop: 23,
-},
-expertiseDescription: {
-  color: '#A8B0BF',
-  fontSize: 12,
-  lineHeight: 22,
-  marginTop: 10,
-},
-expertiseLink: {
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  borderTopWidth: 1,
-  borderTopColor: '#303746',
-  marginTop: 19,
-  paddingTop: 15,
-},
-expertiseLinkText: {
-  color: GOLD,
-  fontSize: 10,
-  fontWeight: '800',
-  letterSpacing: 1,
-},
-
-
-
-
   root: {
     flex: 1,
     backgroundColor: BG,
   },
   container: {
     flex: 1,
+    
   },
   content: {
-    paddingBottom: 35,
+    paddingBottom: 45,
   },
+
+  /* NAVIGATION */
+
   navbar: {
-    height: 76,
-    paddingHorizontal: 23,
+    minHeight: 76,
+    paddingHorizontal: 22,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    borderBottomWidth: 1,
+    borderBottomColor: '#1B1B1B',
+  
+  },
+  navbarWide: {
+    paddingHorizontal: 55,
   },
   logo: {
-    color: '#FFFFFF',
-    fontSize: 30,
+    color: WHITE,
+    fontSize: 19,
     fontWeight: '900',
-    letterSpacing: -2,
+    letterSpacing: -1,
   },
   logoDot: {
-    color: GOLD,
+    color: '#888888',
+  },
+  navLinks: {
+    display: 'none',
+    flexDirection: 'row',
+    gap: 27,
+    alignItems: 'center',
+  },
+  navLink: {
+    color: '#999999',
+    fontSize: 9,
+    letterSpacing: 1.3,
+    fontWeight: '600',
   },
   languageButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    backgroundColor: '#171C27',
+    gap: 7,
+    paddingVertical: 9,
+    paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: '#30394A',
+    borderColor: '#333333',
     borderRadius: 30,
-    paddingHorizontal: 13,
-    paddingVertical: 10,
   },
   languageText: {
-    color: '#FFFFFF',
-    fontSize: 11,
+    color: WHITE,
+    fontSize: 10,
     fontWeight: '700',
-    letterSpacing: 1,
   },
+
+  /* HERO */
+
   hero: {
-    marginHorizontal: 13,
-    padding: 24,
-    paddingTop: 27,
-    borderRadius: 23,
-    borderWidth: 1,
-    borderColor: '#343D4E',
-    overflow: 'hidden',
+    paddingTop: 30,
+    paddingHorizontal: 20,
   },
-  heroTop: {
+  heroWide: {
+    maxWidth: 1250,
+    width: '100%',
+    alignSelf: 'center',
+    paddingHorizontal: 55,
+    paddingTop: 60,
+    paddingBottom: 45,
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    justifyContent: 'space-between',
+    minHeight: 570,
+  },
+  heroText: {
+    width: '100%',
+    padding:10,
+  },
+  heroTextWide: {
+    width: '49%',
+    maxWidth: 570,
+   
   },
   availability: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 9,
+    marginBottom: 35,
+    
+   
   },
-  dot: {
-    width: 7,
-    height: 7,
+  statusDot: {
+    width: 6,
+    height: 6,
     borderRadius: 5,
-    backgroundColor: '#61CF91',
+    backgroundColor: '#B8D9BE',
   },
   availabilityText: {
-    color: '#B9C0CD',
+    color: '#A5A5A5',
     fontSize: 9,
-    letterSpacing: 1,
-  },
-  heroNumber: {
-    color: '#727E91',
-    fontSize: 10,
-  },
-  avatar: {
-    width: 86,
-    height: 86,
-    borderRadius: 43,
-    padding: 3,
-    borderWidth: 1,
-    borderColor: GOLD,
-    marginTop: 48,
-    marginBottom: 27,
-  },
-  avatarGradient: {
-    flex: 1,
-    borderRadius: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarText: {
-    color: '#17130D',
-    fontSize: 29,
-    fontWeight: '900',
-    letterSpacing: -2,
+    letterSpacing: 1.4,
   },
   eyebrow: {
-    color: GOLD,
-    fontSize: 11,
-    letterSpacing: 3,
-    fontWeight: '700',
+    color: '#929292',
+    fontSize: 10,
+    letterSpacing: 2.5,
+    fontWeight: '600',
+    marginBottom: 15,
   },
-  name: {
-    color: '#FFFFFF',
-    fontSize: 37,
-    fontWeight: '900',
-    marginTop: 12,
-    letterSpacing: -1.5,
+  heroTitle: {
+    color: WHITE,
+    fontSize: 48,
+    fontWeight: '800',
+    letterSpacing: -2.5,
+    lineHeight: 55,
   },
-  nameGold: {
-    color: GOLD,
+  heroTitleItalic: {
+    color: '#A5A5A5',
+    fontSize: 46,
+    fontWeight: '300',
+    fontStyle: 'italic',
+    letterSpacing: -2.5,
+    lineHeight: 55,
   },
-  role: {
-    color: '#D5D9E1',
-    fontSize: 17,
-    marginTop: 10,
+  heroTitleSmall: {
+    fontSize: 39,
+    lineHeight: 47,
+  },
+  heroTitleWide: {
+    fontSize: 66,
+    lineHeight: 75,
   },
   heroDescription: {
-    color: '#A7B0BF',
-    fontSize: 14,
+    color: MUTED,
+    fontSize: 13,
     lineHeight: 24,
-    marginTop: 21,
+    marginTop: 24,
+    maxWidth: 440,
   },
   mainButton: {
+    alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    alignSelf: 'flex-start',
-    gap: 15,
-    backgroundColor: GOLD,
-    paddingHorizontal: 18,
+    gap: 23,
     paddingVertical: 15,
-    borderRadius: 10,
-    marginTop: 26,
+    paddingHorizontal: 18,
+    backgroundColor: '#171717',
+    borderWidth: 1,
+    borderColor: '#414141',
+    borderRadius: 3,
+    marginTop: 28,
   },
   mainButtonText: {
-    color: '#101010',
-    fontSize: 13,
-    fontWeight: '800',
+    color: WHITE,
+    fontSize: 9,
+    fontWeight: '700',
+    letterSpacing: 1.4,
   },
-  heroBottom: {
+  heroMeta: {
+    color: '#686868',
+    fontSize: 8,
+    letterSpacing: 1.5,
+    marginTop: 35,
+  },
+
+  /* LIQUID CHROME */
+
+  orbStage: {
+    height: 330,
+    width: '100%',
+    maxWidth: 430,
+    alignSelf: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 20,
+    overflow: 'hidden',
+  },
+  orbStageWide: {
+    width: '48%',
+    height: 460,
+    marginTop: 0,
+  },
+  orbGlow: {
+    position: 'absolute',
+    width: 240,
+    height: 240,
+    borderRadius: 150,
+    backgroundColor: '#777777',
+    opacity: 0.09,
+    shadowColor: '#FFFFFF',
+    shadowOpacity: 0.8,
+    shadowRadius: 80,
+    elevation: 15,
+  },
+  orbit: {
+    position: 'absolute',
+    borderWidth: 1,
+    borderColor: 'rgba(220,225,230,0.38)',
+    borderRadius: 300,
+  },
+  orbitOne: {
+    width: 270,
+    height: 105,
+    transform: [{ rotate: '-35deg' }],
+  },
+  orbitTwo: {
+    width: 290,
+    height: 120,
+    borderColor: 'rgba(255,255,255,0.18)',
+    transform: [{ rotate: '55deg' }],
+  },
+  orbitThree: {
+    width: 220,
+    height: 300,
+    borderColor: 'rgba(190,200,210,0.18)',
+    transform: [{ rotate: '35deg' }],
+  },
+ 
+  orbCaption: {
+    position: 'absolute',
+    bottom: 10,
+    width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    borderTopWidth: 1,
-    borderTopColor: '#3A4353',
-    marginTop: 36,
-    paddingTop: 18,
+    paddingHorizontal: 20,
   },
-  heroBottomText: {
-    color: '#818B9D',
+  orbCaptionText: {
+    color: '#626262',
     fontSize: 8,
-    letterSpacing: 1,
+    letterSpacing: 1.5,
   },
+
+  /* SECTIONS */
+
   section: {
-    marginTop: 49,
+    width: '100%',
+    maxWidth: 1050,
+    alignSelf: 'center',
     paddingHorizontal: 23,
+    marginTop: 85,
   },
   sectionLabel: {
-    color: GOLD,
-    fontSize: 10,
+    color: '#858585',
+    fontSize: 9,
     letterSpacing: 2,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   sectionTitle: {
-    color: '#FFFFFF',
-    fontSize: 29,
-    fontWeight: '900',
-    letterSpacing: -0.8,
-    marginTop: 13,
-    marginBottom: 17,
+    color: WHITE,
+    fontSize: 32,
+    fontWeight: '700',
+    letterSpacing: -1.3,
+    marginTop: 17,
+    marginBottom: 20,
   },
   paragraph: {
-    color: '#A8B0BF',
+    color: '#A0A0A0',
     fontSize: 14,
-    lineHeight: 26,
+    lineHeight: 27,
+    maxWidth: 720,
   },
   divider: {
     height: 1,
-    backgroundColor: '#303746',
-    marginVertical: 24,
+    backgroundColor: '#272727',
+    marginVertical: 28,
   },
   infoRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 17,
+    paddingVertical: 13,
+    borderBottomWidth: 1,
+    borderBottomColor: '#202020',
   },
   infoLabel: {
-    color: '#747F91',
+    color: '#727272',
     fontSize: 9,
-    letterSpacing: 1,
+    letterSpacing: 1.5,
   },
   infoValue: {
-    color: '#E4E7EC',
+    color: '#E0E0E0',
     fontSize: 11,
     fontWeight: '600',
   },
+
+
+liquidSculpture: {
+  width: 250,
+  height: 250,
+  alignItems: 'center',
+  justifyContent: 'center',
+  transform: [{ rotate: '-18deg' }],
+  shadowColor: '#DDE8F2',
+  shadowOpacity: 0.45,
+  shadowRadius: 40,
+  elevation: 22,
+},
+
+liquidMetal: {
+  position: 'absolute',
+  width: 175,
+  height: 210,
+  borderRadius: 75,
+  backgroundColor: '#AEB7C0',
+  borderWidth: 2,
+  borderColor: '#F5F7F9',
+  transform: [
+    { rotate: '32deg' },
+    { scaleX: 1.15 },
+    { scaleY: 0.85 },
+  ],
+  shadowColor: '#FFFFFF',
+  shadowOpacity: 0.8,
+  shadowRadius: 24,
+  elevation: 18,
+},
+
+liquidHole: {
+  position: 'absolute',
+  width: 0,
+  height: 0,
+  opacity: 0,
+},
+
+liquidFold: {
+  position: 'absolute',
+  width: 155,
+  height: 70,
+  borderRadius: 55,
+  left: 48,
+  top: 92,
+  backgroundColor: '#68727C',
+  borderWidth: 2,
+  borderColor: '#F4F7FA',
+  transform: [
+    { rotate: '-38deg' },
+    { scaleX: 1.15 },
+  ],
+  shadowColor: '#FFFFFF',
+  shadowOpacity: 0.7,
+  shadowRadius: 15,
+},
+
+liquidReflection: {
+  position: 'absolute',
+  width: 125,
+  height: 13,
+  borderRadius: 20,
+  backgroundColor: '#FFFFFF',
+  opacity: 0.95,
+  top: 48,
+  left: 48,
+  transform: [{ rotate: '-32deg' }],
+},
+
+liquidDarkReflection: {
+  position: 'absolute',
+  width: 110,
+  height: 25,
+  borderRadius: 30,
+  backgroundColor: '#20262D',
+  opacity: 0.9,
+  bottom: 48,
+  right: 30,
+  transform: [{ rotate: '-28deg' }],
+},
+
+  /* SKILLS */
+
   skillsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 11,
+    gap: 12,
   },
   skillCard: {
     width: '48%',
-    minHeight: 116,
-    backgroundColor: '#151A24',
+    minHeight: 120,
+    flexGrow: 1,
+    backgroundColor: '#0C0C0C',
     borderWidth: 1,
-    borderColor: '#303746',
-    borderRadius: 13,
-    padding: 14,
+    borderColor: '#292929',
+    borderRadius: 4,
+    padding: 16,
     justifyContent: 'space-between',
   },
   skillNumber: {
-    color: '#727D8F',
+    color: '#626262',
     fontSize: 9,
   },
   skillName: {
-    color: '#FFFFFF',
+    color: WHITE,
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
     marginTop: 10,
   },
+
+  /* GITHUB */
+
+  githubSection: {
+    width: '100%',
+    maxWidth: 1050,
+    alignSelf: 'center',
+    paddingHorizontal: 23,
+    marginTop: 75,
+  },
+
+  /* PROJECTS */
+
   projectCard: {
-    padding: 23,
-    borderRadius: 17,
+    backgroundColor: '#0B0B0B',
     borderWidth: 1,
-    borderColor: '#3B4559',
+    borderColor: '#303030',
+    borderRadius: 5,
+    padding: 23,
+  },
+  projectIcon: {
+    width: 55,
+    height: 55,
+    borderWidth: 1,
+    borderColor: '#454545',
+    borderRadius: 4,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   projectName: {
-    color: '#FFFFFF',
-    fontSize: 20,
-    fontWeight: '800',
-    marginTop: 22,
+    color: WHITE,
+    fontSize: 21,
+    fontWeight: '700',
+    marginTop: 25,
   },
   projectTech: {
-    color: GOLD,
+    color: '#9A9A9A',
     fontSize: 9,
     letterSpacing: 1.5,
     marginTop: 12,
   },
   projectDescription: {
-    color: '#AAB2C0',
+    color: '#929292',
     fontSize: 13,
     lineHeight: 23,
-    marginTop: 14,
+    marginTop: 15,
   },
   projectLink: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     borderTopWidth: 1,
-    borderTopColor: '#40495A',
-    marginTop: 24,
+    borderTopColor: '#292929',
+    marginTop: 25,
     paddingTop: 18,
   },
   projectLinkText: {
-    color: GOLD,
-    fontSize: 12,
+    color: WHITE,
+    fontSize: 9,
     fontWeight: '700',
+    letterSpacing: 1.3,
   },
-  secondaryButton: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 12,
+
+  /* EXPERTISE */
+
+  expertiseCard: {
+    backgroundColor: '#0A0A0A',
     borderWidth: 1,
-    borderColor: GOLD,
-    borderRadius: 10,
-    padding: 16,
-    marginTop: 14,
+    borderColor: '#292929',
+    borderRadius: 4,
+    padding: 20,
+    marginTop: 13,
   },
-  secondaryButtonText: {
-    color: '#FFFFFF',
-    fontSize: 12,
+  expertiseTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  expertiseNumber: {
+    color: '#777777',
+    fontSize: 9,
+    letterSpacing: 1.5,
+  },
+  expertiseTitle: {
+    color: WHITE,
+    fontSize: 18,
     fontWeight: '700',
+    marginTop: 23,
   },
+  expertiseDescription: {
+    color: '#999999',
+    fontSize: 12,
+    lineHeight: 22,
+    marginTop: 10,
+  },
+  expertiseLink: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: '#292929',
+    marginTop: 20,
+    paddingTop: 16,
+  },
+  expertiseLinkText: {
+    color: '#D0D0D0',
+    fontSize: 9,
+    fontWeight: '700',
+    letterSpacing: 1.3,
+  },
+
+  /* CONTACT */
+
   contactCard: {
-    marginHorizontal: 16,
-    marginTop: 53,
-    borderRadius: 19,
-    padding: 24,
-  },
-  contactLabel: {
-    color: '#302311',
-    fontSize: 10,
-    letterSpacing: 2,
-    fontWeight: '900',
+    width: '100%',
+    maxWidth: 1000,
+    alignSelf: 'center',
+    marginTop: 90,
+    padding: 25,
+    backgroundColor: '#101010',
+    borderWidth: 1,
+    borderColor: '#333333',
+    borderRadius: 5,
   },
   contactTitle: {
-    color: '#15110A',
-    fontSize: 27,
-    fontWeight: '900',
-    marginTop: 18,
+    color: WHITE,
+    fontSize: 35,
+    fontWeight: '700',
+    letterSpacing: -1.5,
+    marginTop: 20,
   },
   contactDescription: {
-    color: '#352A1C',
-    fontSize: 14,
-    lineHeight: 23,
+    color: '#A0A0A0',
+    fontSize: 13,
     marginTop: 12,
   },
   contactButton: {
-    backgroundColor: '#151515',
-    borderRadius: 10,
-    padding: 15,
-    marginTop: 24,
+    alignSelf: 'flex-start',
+    backgroundColor: '#E6E6E6',
+    borderRadius: 3,
+    paddingHorizontal: 18,
+    paddingVertical: 15,
+    marginTop: 25,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: 25,
   },
   contactButtonText: {
-    color: '#FFFFFF',
-    fontSize: 13,
-    fontWeight: '700',
+    color: '#050505',
+    fontSize: 9,
+    fontWeight: '800',
+    letterSpacing: 1,
   },
+
+  /* FOOTER */
+
   footer: {
     alignItems: 'center',
-    marginTop: 43,
-    paddingTop: 25,
+    marginTop: 55,
+    paddingTop: 28,
     borderTopWidth: 1,
-    borderTopColor: '#29303C',
+    borderTopColor: '#242424',
     marginHorizontal: 22,
-    gap: 10,
+    gap: 11,
   },
   footerLogo: {
-    color: GOLD,
-    fontSize: 31,
+    color: WHITE,
+    fontSize: 20,
     fontWeight: '900',
+    letterSpacing: -1,
   },
   footerText: {
-    color: '#AEB5C1',
-    fontSize: 9,
-    letterSpacing: 1.2,
+    color: '#888888',
+    fontSize: 8,
+    letterSpacing: 1.5,
   },
   copyright: {
-    color: '#697386',
-    fontSize: 10,
+    color: '#626262',
+    fontSize: 9,
     marginTop: 5,
     textAlign: 'center',
   },

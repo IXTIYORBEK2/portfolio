@@ -3,8 +3,6 @@ import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useLanguage } from '../../contexts/LanguageContext';
 
-const GOLD = '#D6A84F';
-
 export default function TabLayout() {
   const { language } = useLanguage();
 
@@ -31,19 +29,21 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: GOLD,
-        tabBarInactiveTintColor: '#858B99',
+        tabBarActiveTintColor: '#FFFFFF',
+        tabBarInactiveTintColor: '#686868',
         tabBarStyle: {
-          backgroundColor: '#11151F',
-          borderTopColor: '#30384A',
+          backgroundColor: '#050505',
+          borderTopColor: '#222222',
           borderTopWidth: 1,
-          height: 68,
-          paddingTop: 8,
+          height: 66,
+          paddingTop: 9,
           paddingBottom: 8,
+          elevation: 0,
         },
         tabBarLabelStyle: {
-          fontSize: 10,
-          fontWeight: '600',
+          fontSize: 9,
+          fontWeight: '500',
+          letterSpacing: 0.5,
         },
       }}
     >
@@ -62,7 +62,7 @@ export default function TabLayout() {
         options={{
           title: t.projects,
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="folder-open-outline" size={size} color={color} />
+            <Ionicons name="grid-outline" size={size} color={color} />
           ),
         }}
       />

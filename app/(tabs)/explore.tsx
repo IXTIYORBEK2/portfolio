@@ -41,42 +41,57 @@ export default function ContactScreen() {
       showsVerticalScrollIndicator={false}
     >
       <LinearGradient
-        colors={['#242B3B', '#171C29', '#10131C']}
+        colors={['#151515', '#0B0B0B', '#080808']}
         style={styles.header}
       >
-        <Text style={styles.logo}>IX.</Text>
+        <View style={styles.topRow}>
+          <Text style={styles.logo}>IX.</Text>
+          <Text style={styles.topLabel}>NEURORAI.ONE</Text>
+        </View>
 
-        <Ionicons
-          name="chatbubbles-outline"
-          size={48}
-          color={GOLD}
-          style={styles.headerIcon}
-        />
+        <View style={styles.headerIconBox}>
+          <Ionicons
+            name="chatbubbles-outline"
+            size={34}
+            color={GOLD}
+          />
+        </View>
 
         <Text style={styles.label}>LET'S CONNECT</Text>
-        <Text style={styles.heading}>Aloqa.</Text>
+
+        <Text style={styles.heading}>
+          Get in touch<Text style={styles.goldDot}>.</Text>
+        </Text>
 
         <Text style={styles.subtitle}>
-          Yangi g'oyalar va hamkorlik uchun
-          men bilan bog'laning.
+          Yangi g'oyalar, loyihalar va hamkorlik
+          uchun men bilan bog'laning.
         </Text>
+
+        <View style={styles.headerLine} />
       </LinearGradient>
 
       <View style={styles.body}>
-        <Text style={styles.sectionTitle}>
-          Bog'lanish usullari
-        </Text>
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>
+            Bog'lanish
+          </Text>
+          <Text style={styles.sectionNumber}>01 / CONTACT</Text>
+        </View>
 
-        {contacts.map((item) => (
+        {contacts.map((item, index) => (
           <Pressable
             key={item.title}
-            style={styles.card}
+            style={({ pressed }) => [
+              styles.card,
+              pressed && styles.cardPressed,
+            ]}
             onPress={() => Linking.openURL(item.url)}
           >
             <View style={styles.iconBox}>
               <Ionicons
                 name={item.icon}
-                size={25}
+                size={23}
                 color={GOLD}
               />
             </View>
@@ -91,33 +106,51 @@ export default function ContactScreen() {
               </Text>
             </View>
 
-            <Ionicons
-              name="arrow-up-outline"
-              size={21}
-              color={GOLD}
-            />
+            <View style={styles.arrowBox}>
+              <Ionicons
+                name="arrow-up-outline"
+                size={19}
+                color="#FFFFFF"
+              />
+            </View>
           </Pressable>
         ))}
 
-        <View style={styles.quote}>
+        <LinearGradient
+          colors={['#171717', '#0D0D0D']}
+          style={styles.quote}
+        >
+          <View style={styles.quoteLine} />
+
+          <Text style={styles.quoteLabel}>
+            OPEN FOR OPPORTUNITIES
+          </Text>
+
           <Text style={styles.quoteTitle}>
             LET'S BUILD SOMETHING GREAT.
           </Text>
 
           <Text style={styles.quoteText}>
             Har bir katta natija kichik qadamlardan boshlanadi.
+            Keling, birgalikda yangi imkoniyatlar yaratamiz.
           </Text>
-        </View>
+        </LinearGradient>
 
         <View style={styles.footer}>
           <Text style={styles.footerLogo}>IX.</Text>
 
           <Text style={styles.footerText}>
-            Thank you for visiting.
+            Researcher | Developer | AI
           </Text>
+
+          <View style={styles.footerDivider} />
 
           <Text style={styles.copyright}>
             © 2026 Ixtiyor Tolipov
+          </Text>
+
+          <Text style={styles.website}>
+            NEURORAI.ONE
           </Text>
         </View>
       </View>
@@ -128,122 +161,234 @@ export default function ContactScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#10131C',
+    backgroundColor: '#080808',
   },
+
   content: {
-    paddingBottom: 30,
+    paddingBottom: 35,
   },
+
   header: {
     paddingTop: 65,
     paddingHorizontal: 25,
-    paddingBottom: 42,
-    borderBottomLeftRadius: 30,
-    borderBottomRightRadius: 30,
+    paddingBottom: 38,
   },
+
+  topRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+
   logo: {
-    color: GOLD,
-    fontSize: 29,
+    color: '#FFFFFF',
+    fontSize: 27,
     fontWeight: '900',
+    letterSpacing: -1,
   },
-  headerIcon: {
-    marginTop: 35,
+
+  topLabel: {
+    color: '#777777',
+    fontSize: 9,
+    letterSpacing: 2,
+    fontWeight: '600',
   },
+
+  headerIconBox: {
+    width: 65,
+    height: 65,
+    borderRadius: 18,
+    backgroundColor: '#191919',
+    borderWidth: 1,
+    borderColor: '#333333',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 55,
+  },
+
   label: {
     color: GOLD,
-    fontSize: 11,
+    fontSize: 10,
     letterSpacing: 3,
-    marginTop: 22,
+    fontWeight: '700',
+    marginTop: 27,
   },
+
   heading: {
     color: '#FFFFFF',
-    fontSize: 38,
-    fontWeight: '900',
+    fontSize: 39,
+    fontWeight: '800',
+    letterSpacing: -1.5,
     marginTop: 10,
   },
+
+  goldDot: {
+    color: GOLD,
+  },
+
   subtitle: {
-    color: '#AEB6C5',
+    color: '#999999',
     fontSize: 14,
     lineHeight: 24,
-    marginTop: 12,
+    marginTop: 13,
+    maxWidth: 310,
   },
+
+  headerLine: {
+    height: 1,
+    backgroundColor: '#292929',
+    marginTop: 35,
+  },
+
   body: {
     paddingHorizontal: 20,
-    paddingTop: 35,
+    paddingTop: 32,
   },
-  sectionTitle: {
-    color: '#FFFFFF',
-    fontSize: 22,
-    fontWeight: 'bold',
+
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginBottom: 20,
   },
+
+  sectionTitle: {
+    color: '#FFFFFF',
+    fontSize: 21,
+    fontWeight: '700',
+    letterSpacing: -0.5,
+  },
+
+  sectionNumber: {
+    color: '#666666',
+    fontSize: 9,
+    letterSpacing: 1.5,
+  },
+
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1A2030',
+    backgroundColor: '#101010',
     borderWidth: 1,
-    borderColor: '#30384A',
-    padding: 16,
-    borderRadius: 16,
-    marginBottom: 13,
+    borderColor: '#262626',
+    padding: 15,
+    borderRadius: 15,
+    marginBottom: 12,
   },
+
+  cardPressed: {
+    backgroundColor: '#1A1A1A',
+    borderColor: '#555555',
+  },
+
   iconBox: {
-    width: 48,
-    height: 48,
-    backgroundColor: '#30303A',
+    width: 47,
+    height: 47,
+    backgroundColor: '#1B1B1B',
     borderRadius: 13,
+    borderWidth: 1,
+    borderColor: '#303030',
     justifyContent: 'center',
     alignItems: 'center',
   },
+
   contactInfo: {
     flex: 1,
     marginLeft: 14,
   },
+
   contactTitle: {
     color: '#FFFFFF',
-    fontWeight: 'bold',
-    fontSize: 15,
+    fontWeight: '700',
+    fontSize: 14,
   },
+
   contactDetail: {
-    color: '#AEB6C5',
+    color: '#888888',
     fontSize: 12,
     marginTop: 5,
   },
+
+  arrowBox: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    backgroundColor: '#222222',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
   quote: {
-    backgroundColor: '#202737',
-    borderRadius: 18,
+    borderRadius: 17,
     padding: 22,
     marginTop: 25,
     borderWidth: 1,
-    borderColor: '#30384A',
+    borderColor: '#292929',
   },
-  quoteTitle: {
+
+  quoteLine: {
+    width: 35,
+    height: 2,
+    backgroundColor: GOLD,
+    marginBottom: 20,
+  },
+
+  quoteLabel: {
     color: GOLD,
-    fontSize: 12,
-    fontWeight: 'bold',
-    letterSpacing: 1.5,
+    fontSize: 9,
+    fontWeight: '700',
+    letterSpacing: 2,
   },
+
+  quoteTitle: {
+    color: '#FFFFFF',
+    fontSize: 17,
+    fontWeight: '800',
+    letterSpacing: 0.3,
+    marginTop: 13,
+  },
+
   quoteText: {
-    color: '#E2E5EC',
-    fontSize: 16,
-    lineHeight: 25,
-    marginTop: 14,
+    color: '#999999',
+    fontSize: 13,
+    lineHeight: 23,
+    marginTop: 12,
   },
+
   footer: {
     alignItems: 'center',
-    marginTop: 45,
-    gap: 10,
+    marginTop: 48,
+    gap: 11,
   },
+
   footerLogo: {
-    color: GOLD,
-    fontSize: 30,
+    color: '#FFFFFF',
+    fontSize: 29,
     fontWeight: '900',
   },
+
   footerText: {
-    color: '#E2E5EC',
-    fontSize: 14,
+    color: '#888888',
+    fontSize: 12,
   },
+
+  footerDivider: {
+    width: 45,
+    height: 1,
+    backgroundColor: '#333333',
+    marginVertical: 8,
+  },
+
   copyright: {
-    color: '#777F90',
+    color: '#666666',
     fontSize: 11,
+  },
+
+  website: {
+    color: GOLD,
+    fontSize: 9,
+    letterSpacing: 2,
+    fontWeight: '700',
+    marginTop: 4,
   },
 });
