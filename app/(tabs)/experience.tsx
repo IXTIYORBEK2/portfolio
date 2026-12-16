@@ -136,7 +136,7 @@ export default function ExperienceScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#080808',
+   backgroundColor: 'transparent',
   },
   content: {
     paddingHorizontal: 24,

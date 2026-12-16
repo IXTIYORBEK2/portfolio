@@ -1,4 +1,4 @@
-import LiquidMercury from '../../components/LiquidMercury';
+﻿import LiquidMercury from '../../components/LiquidMercury';
 import React, { useEffect, useRef } from 'react';
 import {
   Animated,
@@ -28,7 +28,7 @@ const content = {
     line1: 'Technology.',
     line2: 'Beyond limits.',
     description:
-      'Ixtiyor Tolipov — Frontend Developer creating digital experiences with React, Next.js and emerging technologies.',
+      'Ixtiyor Tolipov вЂ” Frontend Developer creating digital experiences with React, Next.js and emerging technologies.',
     explore: 'EXPLORE MY WORK',
     aboutLabel: '01 / ABOUT',
     aboutTitle: 'Ideas into reality.',
@@ -58,24 +58,24 @@ const content = {
     uzbekistan: 'Uzbekistan',
   },
   DE: {
-    available: 'OFFEN FÜR NEUE MÖGLICHKEITEN',
-    greeting: 'UNABHÄNGIGER ENTWICKLER',
+    available: 'OFFEN FГњR NEUE MГ–GLICHKEITEN',
+    greeting: 'UNABHГ„NGIGER ENTWICKLER',
     line1: 'Technologie.',
     line2: 'Ohne Grenzen.',
     description:
-      'Ixtiyor Tolipov — Frontend-Entwickler für digitale Erlebnisse mit React, Next.js und innovativen Technologien.',
+      'Ixtiyor Tolipov вЂ” Frontend-Entwickler fГјr digitale Erlebnisse mit React, Next.js und innovativen Technologien.',
     explore: 'MEINE PROJEKTE',
-    aboutLabel: '01 / ÜBER MICH',
-    aboutTitle: 'Ideen werden Realität.',
+    aboutLabel: '01 / ГњBER MICH',
+    aboutTitle: 'Ideen werden RealitГ¤t.',
     about:
       'Ich entwickle elegante, funktionale und benutzerorientierte digitale Produkte. Meine Interessen umfassen KI, Backend-Entwicklung, Forschung und Finanztechnologie.',
     skillsLabel: '02 / KOMPETENZEN',
     skillsTitle: 'Werkzeuge der Entwicklung.',
-    projectsLabel: '03 / AUSGEWÄHLTE ARBEITEN',
+    projectsLabel: '03 / AUSGEWГ„HLTE ARBEITEN',
     projectsTitle: 'Projekte.',
     projectName: 'Sprachlernplattform',
     projectDescription:
-      'Eine mehrsprachige Plattform für strukturiertes Sprachenlernen.',
+      'Eine mehrsprachige Plattform fГјr strukturiertes Sprachenlernen.',
     projectButton: 'PROJEKTE ENTDECKEN',
     expertiseLabel: '04 / WEITERE BEREICHE',
     expertiseTitle: 'Neue Welten entdecken.',
@@ -216,32 +216,27 @@ export default function HomeScreen() {
         {/* NAVIGATION */}
 
         <View style={[styles.navbar, isWide && styles.navbarWide]}>
-          <Pressable onPress={() => router.replace('/')}>
-            <Text style={styles.logo}>
-              NEURORAI<Text style={styles.logoDot}>.</Text>
-            </Text>
-          </Pressable>
+     <Pressable onPress={() => router.navigate('/')}>
+  <Text style={styles.logo}>
+    NEURORAI<Text style={styles.logoDot}>.</Text>
+  </Text>
+</Pressable>
 
-          <View style={styles.navLinks}>
-            <Pressable onPress={() => router.push('/projects')}>
-              <Text style={styles.navLink}>WORK</Text>
-            </Pressable>
 
-            <Pressable onPress={() => router.push('/experience')}>
-              <Text style={styles.navLink}>EXPERIENCE</Text>
-            </Pressable>
+  <View style={styles.navLinks}>
+  <Pressable onPress={() => router.navigate('/projects')}>
+    <Text style={styles.navLink}>WORK</Text>
+  </Pressable>
 
-            <Pressable onPress={() => router.push('/explore')}>
-              <Text style={styles.navLink}>CONTACT</Text>
-            </Pressable>
-          </View>
+  <Pressable onPress={() => router.navigate('/experience')}>
+    <Text style={styles.navLink}>EXPERIENCE</Text>
+  </Pressable>
 
-          <Pressable
-            style={styles.languageButton}
-            onPress={() =>
-              setLanguage(language === 'en' ? 'de' : 'en')
-            }
-          >
+  <Pressable onPress={() => router.navigate('/explore')}>
+    <Text style={styles.navLink}>CONTACT</Text>
+  </Pressable>
+</View>
+<Pressable onPress={() => router.navigate('/explore')}>
             <Ionicons name="globe-outline" size={15} color={WHITE} />
             <Text style={styles.languageText}>
               {language.toUpperCase()}
@@ -296,14 +291,14 @@ export default function HomeScreen() {
 
             <Pressable
               style={styles.mainButton}
-              onPress={() => router.push('/projects')}
+              onPress={() => router.navigate('/projects')}
             >
               <Text style={styles.mainButtonText}>{t.explore}</Text>
              
             </Pressable>
 
             <Text style={styles.heroMeta}>
-              REACT · NEXT.JS · AI · TECHNOLOGY
+              REACT В· NEXT.JS В· AI В· TECHNOLOGY
             </Text>
           </View>
 
@@ -382,7 +377,7 @@ export default function HomeScreen() {
             <Text style={styles.projectName}>{t.projectName}</Text>
 
             <Text style={styles.projectTech}>
-              NEXT.JS · REACT · WEB
+              NEXT.JS В· REACT В· WEB
             </Text>
 
             <Text style={styles.projectDescription}>
@@ -391,7 +386,7 @@ export default function HomeScreen() {
 
             <Pressable
               style={styles.projectLink}
-              onPress={() => router.push('/projects')}
+              onPress={() => router.navigate('/projects')}
             >
               <Text style={styles.projectLinkText}>
                 {t.projectButton}
@@ -411,7 +406,7 @@ export default function HomeScreen() {
             <Pressable
               key={item.number}
               style={styles.expertiseCard}
-              onPress={() => router.push(item.route as any)}
+              onPress={() => 	router.navigate(item.route as any)}
             >
               <View style={styles.expertiseTop}>
                 <Ionicons
@@ -453,7 +448,7 @@ export default function HomeScreen() {
 
           <Pressable
             style={styles.contactButton}
-            onPress={() => router.push('/explore')}
+            onPress={() => 	router.navigate('/explore')}
           >
             <Text style={styles.contactButtonText}>
               {t.contactButton}
@@ -468,7 +463,7 @@ export default function HomeScreen() {
           <Text style={styles.footerLogo}>NEURORAI.</Text>
           <Text style={styles.footerText}>{t.footer}</Text>
           <Text style={styles.copyright}>
-            © 2026 Ixtiyor Tolipov. All rights reserved.
+            В© 2026 Ixtiyor Tolipov. All rights reserved.
           </Text>
         </View>
       </ScrollView>
@@ -477,10 +472,10 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: 'transparent',
-  },
+ root: {
+  flex: 1,
+  backgroundColor: 'transparent',
+},
   container: {
     flex: 1,
     
@@ -1062,3 +1057,5 @@ liquidDarkReflection: {
     textAlign: 'center',
   },
 });
+
+
