@@ -564,9 +564,10 @@ const reverseSpin = rotation.interpolate({
             В© 2026 Ixtiyor Tolipov. All rights reserved.
           </Text>
         </View>
-        <Snowfall />
-<FrostBottom />
-      </ScrollView>
+        </ScrollView>
+
+      <Snowfall />
+      <FrostBottom />
     </View>
   );
 }
