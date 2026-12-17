@@ -262,12 +262,17 @@ export default function HomeScreen() {
     <Text style={styles.navLink}>CONTACT</Text>
   </Pressable>
 </View>
-<Pressable onPress={() => router.navigate('/explore')}>
-            <Ionicons name="globe-outline" size={15} color={WHITE} />
-            <Text style={styles.languageText}>
-              {language.toUpperCase()}
-            </Text>
-          </Pressable>
+
+<Pressable
+  onPress={() => setLanguage(language === 'en' ? 'de' : 'en')}
+  style={styles.languageButton}
+>
+  <Ionicons name="globe-outline" size={15} color={WHITE} />
+  <Text style={styles.languageText}>
+    {language.toUpperCase()}
+  </Text>
+</Pressable>
+
         </View>
 
         {/* HERO */}
