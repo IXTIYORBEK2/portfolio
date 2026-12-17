@@ -1,12 +1,12 @@
-﻿import WinterForestBackground from '../../components/WinterForestBackground';
+﻿
+import WinterForestBackground from '../../components/WinterForestBackground';
 import Snowfall from '../../components/Snowfall';
 import FrostBottom from '../../components/FrostBottom';
 import LiquidMercury from '../../components/LiquidMercury';
-import { useRouter } from 'expo-router';
-import { useFocusEffect } from 'expo-router';
-const scrollRef = useRef<ScrollView>(null);
+
+import { useRouter, useFocusEffect } from 'expo-router';
 import { useCallback, useRef } from 'react';
-const router = useRouter();
+
 import {
   Animated,
   ScrollView,
@@ -17,12 +17,14 @@ import {
   StatusBar,
   useWindowDimensions,
 } from 'react-native';
+
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 
-
 import GitHubDashboard from '../../components/GitHubDashboard';
 import { useLanguage } from '../../contexts/LanguageContext';
+
+
 
 const BG = '#050505';
 const WHITE = '#F5F5F5';
@@ -113,6 +115,8 @@ const skills = [
 ];
 
 export default function HomeScreen() {
+    const scrollRef = useRef<ScrollView>(null);
+  const router = useRouter();
   const { language, setLanguage } = useLanguage();
   const { width } = useWindowDimensions();
 
@@ -127,148 +131,72 @@ export default function HomeScreen() {
   const rotation = useRef(new Animated.Value(0)).current;
   const float = useRef(new Animated.Value(0)).current;
 
- useFocusEffect(
-  useCallback(() => {
-    fade.setValue(0);
-    scrollRef.current?.scrollTo({ y: 0, animated: false });
-    rise.setValue(35);
-    rotation.setValue(0);
-    float.setValue(0);
+  useFocusEffect(
+    useCallback(() => {
+      fade.setValue(0);
+      scrollRef.current?.scrollTo({ y: 0, animated: false });
+      rise.setValue(35);
+      rotation.setValue(0);
+      float.setValue(0);
 
-    const intro = Animated.parallel([
-      Animated.timing(fade, {
-        toValue: 1,
-        duration: 1100,
-        useNativeDriver: false,
-      }),
-      Animated.timing(rise, {
-        toValue: 0,
-        duration: 1000,
-        useNativeDriver: true,
-      }),
-    ]);
-
-    const spin = Animated.loop(
-      Animated.timing(rotation, {
-        toValue: 1,
-        duration: 18000,
-        useNativeDriver: true,
-      })
-    );
-
-    const floating = Animated.loop(
-      Animated.sequence([
-        Animated.timing(float, {
-          toValue: -12,
-          duration: 2500,
+      const intro = Animated.parallel([
+        Animated.timing(fade, {
+          toValue: 1,
+          duration: 1100,
+          useNativeDriver: false,
+        }),
+        Animated.timing(rise, {
+          toValue: 0,
+          duration: 1000,
           useNativeDriver: true,
         }),
-        Animated.timing(float, {
-          toValue: 12,
-          duration: 2500,
+      ]);
+
+      const spin = Animated.loop(
+        Animated.timing(rotation, {
+          toValue: 1,
+          duration: 18000,
           useNativeDriver: true,
-        }),
-      ])
-    );
+        })
+      );
 
-    intro.start();
-    spin.start();
-    floating.start();
+      const floating = Animated.loop(
+        Animated.sequence([
+          Animated.timing(float, {
+            toValue: -12,
+            duration: 2500,
+            useNativeDriver: true,
+          }),
+          Animated.timing(float, {
+            toValue: 12,
+            duration: 2500,
+            useNativeDriver: true,
+          }),
+        ])
+      );
 
-    return () => {
-      intro.stop();
-      spin.stop();
-      floating.stop();
-    };
-  }, [fade, rise, rotation, float])
-);
+      intro.start();
+      spin.start();
+      floating.start();
 
-    const spin = Animated.loop(
-      Animated.timing(rotation, {
-        toValue: 1,
-        duration: 18000,
-        useNativeDriver: true,
-      })
-    );
+      return () => {
+        intro.stop();
+        spin.stop();
+        floating.stop();
+      };
+    }, [fade, rise, rotation, float])
+  );
 
-    const floating = Animated.loop(
-      Animated.sequence([
-        Animated.timing(float, {
-          toValue: -12,
-          duration: 2500,
-          useNativeDriver: true,
-        }),
-        Animated.timing(float, {
-          toValue: 12,
-          duration: 2500,
-          useNativeDriver: true,
-        }),
-      ])
-    );
-useFocusEffect(
-  useCallback(() => {
-    fade.setValue(0);
-    rise.setValue(35);
-    rotation.setValue(0);
-    float.setValue(0);
+  const spinValue = rotation.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0deg', '360deg'],
+  });
 
-    const intro = Animated.parallel([
-      Animated.timing(fade, {
-        toValue: 1,
-        duration: 1100,
-        useNativeDriver: false,
-      }),
-      Animated.timing(rise, {
-        toValue: 0,
-        duration: 1000,
-        useNativeDriver: true,
-      }),
-    ]);
+  const reverseSpin = rotation.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['360deg', '0deg'],
+  });
 
-    const spin = Animated.loop(
-      Animated.timing(rotation, {
-        toValue: 1,
-        duration: 18000,
-        useNativeDriver: true,
-      })
-    );
-
-    const floating = Animated.loop(
-      Animated.sequence([
-        Animated.timing(float, {
-          toValue: -12,
-          duration: 2500,
-          useNativeDriver: true,
-        }),
-        Animated.timing(float, {
-          toValue: 12,
-          duration: 2500,
-          useNativeDriver: true,
-        }),
-      ])
-    );
-
-    intro.start();
-    spin.start();
-    floating.start();
-
-    return () => {
-      intro.stop();
-      spin.stop();
-      floating.stop();
-    };
-  }, [fade, rise, rotation, float])
-);
-
-const spinValue = rotation.interpolate({
-  inputRange: [0, 1],
-  outputRange: ['0deg', '360deg'],
-});
-
-const reverseSpin = rotation.interpolate({
-  inputRange: [0, 1],
-  outputRange: ['360deg', '0deg'],
-});
 
   const expertise = [
     {
