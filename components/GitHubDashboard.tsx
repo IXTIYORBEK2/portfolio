@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
+import { LinearGradient } from 'expo-linear-gradient';
 import {
   View,
   Text,
@@ -238,14 +239,19 @@ export default function GitHubDashboard() {
         </Pressable>
       ))}
 
-      <Pressable
-        style={styles.githubButton}
-        onPress={() => Linking.openURL(user.html_url)}
-      >
-        <Ionicons name="logo-github" size={19} color="#11151F" />
-        <Text style={styles.githubButtonText}>{t.viewAll}</Text>
-        <Ionicons name="arrow-forward" size={17} color="#11151F" />
-      </Pressable>
+      
+
+
+<Pressable
+  onPress={() => Linking.openURL(user.html_url)}
+  style={styles.githubButton}
+>
+  <Text style={styles.githubButtonText}>
+    EXPLORE GITHUB
+  </Text>
+</Pressable>
+
+
     </View>
   );
 }
@@ -255,10 +261,13 @@ const styles = StyleSheet.create({
     width: '100%',
     marginTop: 25,
   },
+
+
   center: {
     padding: 35,
     alignItems: 'center',
     justifyContent: 'center',
+ 
   },
   loadingText: {
     color: '#AEB5C1',
@@ -289,14 +298,19 @@ const styles = StyleSheet.create({
     fontSize: 11,
     marginTop: 5,
   },
-  profileCard: {
-    backgroundColor: '#151B27',
-    borderWidth: 1,
-    borderColor: '#30384A',
-    borderRadius: 18,
-    padding: 17,
-    marginBottom: 25,
-  },
+ profileCard: {
+  backgroundColor: 'rgba(174, 210, 235, 0.10)',
+  borderWidth: 1,
+  borderColor: 'rgba(210, 235, 255, 0.30)',
+  borderRadius: 18,
+  padding: 17,
+  marginBottom: 25,
+  shadowColor: '#A9D8F5',
+  shadowOffset: { width: 0, height: 4 },
+  shadowOpacity: 0.10,
+  shadowRadius: 14,
+  elevation: 3,
+},
   profileTop: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -387,14 +401,19 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
   },
-  repoCard: {
-    backgroundColor: '#151B27',
-    borderWidth: 1,
-    borderColor: '#30384A',
-    borderRadius: 14,
-    padding: 15,
-    marginBottom: 10,
-  },
+ repoCard: {
+  backgroundColor: 'rgba(70, 87, 99, 0.5)',
+  borderWidth: 1,
+  borderColor: 'rgba(189, 222, 250, 0.1)',
+  borderRadius: 14,
+  padding: 15,
+  marginBottom: 10,
+  shadowColor: '#A9D8F5',
+  shadowOffset: { width: 0, height: 3 },
+  shadowOpacity: 0.08,
+  shadowRadius: 10,
+  elevation: 2,
+},
   repoTop: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -432,33 +451,97 @@ const styles = StyleSheet.create({
     color: '#AEB5C1',
     fontSize: 10,
   },
-  githubButton: {
-    backgroundColor: GOLD,
-    minHeight: 48,
-    borderRadius: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
-    marginTop: 8,
-  },
-  githubButtonText: {
-    color: '#11151F',
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 1,
-  },
+
+
+githubGradient: {
+  minHeight: 64,
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 12,
+  paddingHorizontal: 22,
+  overflow: 'hidden',
+},
+
+snowCap: {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  height: 13,
+  backgroundColor: 'rgba(255,255,255,0.85)',
+  borderBottomLeftRadius: 50,
+  borderBottomRightRadius: 50,
+},
+
+snowPuff: {
+  position: 'absolute',
+  top: 7,
+  height: 9,
+  backgroundColor: '#FFFFFF',
+  borderRadius: 20,
+  shadowColor: '#FFFFFF',
+  shadowRadius: 5,
+  shadowOpacity: 0.9,
+},
+
+snowCrystal: {
+  position: 'absolute',
+  left: 13,
+  top: 18,
+  color: '#FFFFFF',
+  fontSize: 15,
+},
+
+snowCrystalRight: {
+  position: 'absolute',
+  right: 14,
+  bottom: 7,
+  color: '#FFFFFF',
+  fontSize: 20,
+},githubButton: {
+  minHeight: 58,
+  paddingHorizontal: 25,
+  borderRadius: 12,
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 13,
+  backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  borderWidth: 1,
+  borderColor: 'rgba(210, 240, 255, 0.35)',
+  shadowColor: '#8BD8FF',
+  shadowOffset: { width: 0, height: 5 },
+  shadowOpacity: 0.18,
+  shadowRadius: 16,
+  elevation: 5,
+},
+
+githubButtonPressed: {
+  backgroundColor: 'rgba(160,215,245,0.20)',
+  borderColor: '#C9EEFF',
+  transform: [{ scale: 0.98 }],
+},
+
+githubButtonText: {
+  color: '#EAF7FF',
+  fontSize: 11,
+  fontWeight: '800',
+  letterSpacing: 2.5,
+},
   errorText: {
-    color: '#FF8B8B',
+    color: '#10283A',
     fontSize: 12,
     marginVertical: 15,
   },
   retryButton: {
-    backgroundColor: GOLD,
-    padding: 13,
-    borderRadius: 10,
-    alignItems: 'center',
-  },
+  backgroundColor: '#A9D4EF',
+  padding: 13,
+  borderRadius: 10,
+  alignItems: 'center',
+  borderWidth: 1,
+  borderColor: '#D9F0FF',
+},
   retryText: {
     color: '#11151F',
     fontWeight: '900',

@@ -1,5 +1,12 @@
-﻿import LiquidMercury from '../../components/LiquidMercury';
-import React, { useEffect, useRef } from 'react';
+﻿import WinterForestBackground from '../../components/WinterForestBackground';
+import Snowfall from '../../components/Snowfall';
+import FrostBottom from '../../components/FrostBottom';
+import LiquidMercury from '../../components/LiquidMercury';
+import { useRouter } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
+const scrollRef = useRef<ScrollView>(null);
+import { useCallback, useRef } from 'react';
+const router = useRouter();
 import {
   Animated,
   ScrollView,
@@ -12,7 +19,7 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+
 
 import GitHubDashboard from '../../components/GitHubDashboard';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -120,7 +127,14 @@ export default function HomeScreen() {
   const rotation = useRef(new Animated.Value(0)).current;
   const float = useRef(new Animated.Value(0)).current;
 
-  useEffect(() => {
+ useFocusEffect(
+  useCallback(() => {
+    fade.setValue(0);
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+    rise.setValue(35);
+    rotation.setValue(0);
+    float.setValue(0);
+
     const intro = Animated.parallel([
       Animated.timing(fade, {
         toValue: 1,
@@ -162,20 +176,99 @@ export default function HomeScreen() {
     floating.start();
 
     return () => {
+      intro.stop();
       spin.stop();
       floating.stop();
     };
-  }, [fade, rise, rotation, float]);
+  }, [fade, rise, rotation, float])
+);
 
-  const spinValue = rotation.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '360deg'],
-  });
+    const spin = Animated.loop(
+      Animated.timing(rotation, {
+        toValue: 1,
+        duration: 18000,
+        useNativeDriver: true,
+      })
+    );
 
-  const reverseSpin = rotation.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['360deg', '0deg'],
-  });
+    const floating = Animated.loop(
+      Animated.sequence([
+        Animated.timing(float, {
+          toValue: -12,
+          duration: 2500,
+          useNativeDriver: true,
+        }),
+        Animated.timing(float, {
+          toValue: 12,
+          duration: 2500,
+          useNativeDriver: true,
+        }),
+      ])
+    );
+useFocusEffect(
+  useCallback(() => {
+    fade.setValue(0);
+    rise.setValue(35);
+    rotation.setValue(0);
+    float.setValue(0);
+
+    const intro = Animated.parallel([
+      Animated.timing(fade, {
+        toValue: 1,
+        duration: 1100,
+        useNativeDriver: false,
+      }),
+      Animated.timing(rise, {
+        toValue: 0,
+        duration: 1000,
+        useNativeDriver: true,
+      }),
+    ]);
+
+    const spin = Animated.loop(
+      Animated.timing(rotation, {
+        toValue: 1,
+        duration: 18000,
+        useNativeDriver: true,
+      })
+    );
+
+    const floating = Animated.loop(
+      Animated.sequence([
+        Animated.timing(float, {
+          toValue: -12,
+          duration: 2500,
+          useNativeDriver: true,
+        }),
+        Animated.timing(float, {
+          toValue: 12,
+          duration: 2500,
+          useNativeDriver: true,
+        }),
+      ])
+    );
+
+    intro.start();
+    spin.start();
+    floating.start();
+
+    return () => {
+      intro.stop();
+      spin.stop();
+      floating.stop();
+    };
+  }, [fade, rise, rotation, float])
+);
+
+const spinValue = rotation.interpolate({
+  inputRange: [0, 1],
+  outputRange: ['0deg', '360deg'],
+});
+
+const reverseSpin = rotation.interpolate({
+  inputRange: [0, 1],
+  outputRange: ['360deg', '0deg'],
+});
 
   const expertise = [
     {
@@ -205,27 +298,32 @@ export default function HomeScreen() {
   ];
 
   return (
-    <View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor={BG} />
+    
+  <View style={styles.root}>
+    {/* Faqat Home sahifasining qishki foni */}
+    <WinterForestBackground />
 
-      <ScrollView
-        style={styles.container}
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* NAVIGATION */}
+    <StatusBar barStyle="light-content" backgroundColor={BG} />
 
-        <View style={[styles.navbar, isWide && styles.navbarWide]}>
-     <Pressable onPress={() => router.navigate('/')}>
-  <Text style={styles.logo}>
-    NEURORAI<Text style={styles.logoDot}>.</Text>
-  </Text>
-</Pressable>
+    <ScrollView
+      ref={scrollRef}
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
+      {/* NAVIGATION */}
+
+      <View style={[styles.navbar, isWide && styles.navbarWide]}>
+        <Pressable onPress={() => window.location.assign('/')}>
+          <Text style={styles.logo}>
+            NEURORAI<Text style={styles.logoDot}>.</Text>
+          </Text>
+        </Pressable>
 
 
   <View style={styles.navLinks}>
-  <Pressable onPress={() => router.navigate('/projects')}>
-    <Text style={styles.navLink}>WORK</Text>
+  <Pressable onPress={() => router.navigate('/(tabs)')}>
+    <Text style={styles.navLink}>Home</Text>
   </Pressable>
 
   <Pressable onPress={() => router.navigate('/experience')}>
@@ -345,7 +443,7 @@ export default function HomeScreen() {
                 <Ionicons
                   name={skill.icon}
                   size={25}
-                  color="#D4D4D4"
+                  color="#B9DDF5"
                 />
                 <Text style={styles.skillName}>{skill.name}</Text>
               </View>
@@ -466,6 +564,8 @@ export default function HomeScreen() {
             В© 2026 Ixtiyor Tolipov. All rights reserved.
           </Text>
         </View>
+        <Snowfall />
+<FrostBottom />
       </ScrollView>
     </View>
   );
@@ -474,7 +574,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
  root: {
   flex: 1,
-  backgroundColor: 'transparent',
+    backgroundColor: 'transparent',
 },
   container: {
     flex: 1,
@@ -557,6 +657,8 @@ const styles = StyleSheet.create({
   heroText: {
     width: '100%',
     padding:10,
+    backgroundColor: 'rgba(13, 13, 14, 0.5)',
+    
   },
   heroTextWide: {
     width: '49%',
@@ -626,7 +728,7 @@ const styles = StyleSheet.create({
     gap: 23,
     paddingVertical: 15,
     paddingHorizontal: 18,
-    backgroundColor: '#171717',
+   backgroundColor: 'rgba(7, 10, 12, 0.5)',
     borderWidth: 1,
     borderColor: '#414141',
     borderRadius: 3,
@@ -720,6 +822,8 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     paddingHorizontal: 23,
     marginTop: 85,
+     backgroundColor: 'rgba(0, 0, 0, 0.3)',
+
   },
   sectionLabel: {
     color: '#858585',
@@ -853,19 +957,24 @@ liquidDarkReflection: {
     flexWrap: 'wrap',
     gap: 12,
   },
-  skillCard: {
-    width: '48%',
-    minHeight: 120,
-    flexGrow: 1,
-    backgroundColor: '#0C0C0C',
-    borderWidth: 1,
-    borderColor: '#292929',
-    borderRadius: 4,
-    padding: 16,
-    justifyContent: 'space-between',
-  },
+skillCard: {
+  width: '48%',
+  minHeight: 120,
+  flexGrow: 1,
+  backgroundColor: 'rgba(11, 28, 41, 0.5)',
+  borderWidth: 1,
+  borderColor: 'rgba(210, 235, 255, 0.35)',
+  borderRadius: 8,
+  padding: 16,
+  justifyContent: 'space-between',
+  shadowColor: '#A9D8F5',
+  shadowOffset: { width: 0, height: 4 },
+  shadowOpacity: 0.12,
+  shadowRadius: 12,
+  elevation: 3,
+},
   skillNumber: {
-    color: '#626262',
+    color: '#A8C9DF',
     fontSize: 9,
   },
   skillName: {
@@ -887,22 +996,31 @@ liquidDarkReflection: {
 
   /* PROJECTS */
 
-  projectCard: {
-    backgroundColor: '#0B0B0B',
-    borderWidth: 1,
-    borderColor: '#303030',
-    borderRadius: 5,
-    padding: 23,
-  },
-  projectIcon: {
-    width: 55,
-    height: 55,
-    borderWidth: 1,
-    borderColor: '#454545',
-    borderRadius: 4,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
+projectCard: {
+  backgroundColor: 'rgba(6, 9, 12, 0.5)',
+  borderWidth: 1,
+  borderColor: 'rgba(215, 240, 255, 0.25)',
+  borderRadius: 18,
+  padding: 22,
+  marginTop: 20,
+
+  shadowColor: '#8BD8FF',
+  shadowOffset: { width: 0, height: 5 },
+  shadowOpacity: 0.12,
+  shadowRadius: 18,
+  elevation: 3,
+},
+  
+projectIcon: {
+  width: 58,
+  height: 58,
+  borderRadius: 16,
+  alignItems: 'center',
+  justifyContent: 'center',
+  backgroundColor: 'rgba(185, 225, 250, 0.13)',
+  borderWidth: 1,
+  borderColor: 'rgba(225, 245, 255, 0.32)',
+},
   projectName: {
     color: WHITE,
     fontSize: 21,
@@ -1057,5 +1175,9 @@ liquidDarkReflection: {
     textAlign: 'center',
   },
 });
+
+
+
+
 
 
